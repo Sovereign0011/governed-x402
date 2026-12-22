@@ -40,8 +40,17 @@ per-payment cap. An over-cap spend is refused before any deposit exists.
     python3 tests/test_x402_near.py   # 25 checks
     python3 tests/test_api2.py        # 31 checks
     python3 tests/test_governor.py    # 7 checks
+    python3 tests/test_confidential.py # 7 checks
 
-63 checks, run twice, zero errors.
+70 checks, run twice, zero errors.
+
+## Confidential authority
+
+The chain sees a deposit and a delivery. It does not see the agent's
+budget, cap, purpose, or remaining authority. Grants commit as salted
+hashes; receipts carry the commitment only; an auditor gets selective
+disclosure of one field with a proof, and nothing else leaks.
+`governed_x402.confidential` implements it, tested.
 
 ## Status and limits
 
