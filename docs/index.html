@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governed x402 — Cross-chain agent payments under scoped authority</title>
+<meta name="description" content="Agent-executed intents with spending limits. Budgets, caps, purpose-locked grants, confidential authority, hash-chained audit receipts. Self-hosted, open source.">
+<style>
+:root{--bg:#0b0e13;--card:#141a23;--line:#26303f;--text:#f2f0e9;--muted:#a8b2c1;--gold:#d4a94e;--green:#4ade80;--red:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:48px 20px 72px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:13px;font-family:Helvetica,Arial,sans-serif}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:14px 0}
+.lede{font-size:20px;color:var(--muted);max-width:720px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+a.btn{background:var(--gold);color:#141005;padding:12px 20px;border-radius:8px;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-weight:700}
+a.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:36px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px;font-size:20px}.card p{margin:0;color:var(--muted)}
+h2{font-size:30px;margin:48px 0 14px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:#0e131b;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;color:#dbe4f0}
+.ok{color:var(--green)}.no{color:var(--red)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}th{color:var(--gold);font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+footer{margin-top:56px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
+</style>
+</head>
+<body><div class="wrap">
+<div class="kicker">SOVERYN ARCH · BNB Privacy Hackathon · NEAR Intents Track</div>
+<h1>Governed x402</h1>
+<p class="lede">AI agents can now pay from any chain they hold. Nobody governs whether they should. Governed x402 is agent-executed intents with spending limits: the grant approves before any deposit exists, solvers deliver the exact amount, and the resource runs only after confirmed delivery.</p>
+<div class="btns">
+<a class="btn" href="https://github.com/Sovereign0011/governed-x402">Open the code</a>
+<a class="btn ghost" href="https://github.com/Sovereign0011/governed-x402/blob/main/PRIVACY.md">Privacy design</a>
+<a class="btn ghost" href="https://github.com/Sovereign0011/governed-x402/blob/main/PRICING.md">Commercial license</a>
+</div>
+
+<div class="grid">
+<div class="card"><h3>Scoped authority</h3><p>Per-agent budgets, per-payment caps, purpose-locked grants that only narrow, expiry, kill switch. No model sits in the approval decision.</p></div>
+<div class="card"><h3>Confidential grants</h3><p>Budget, cap, and purpose commit as salted hashes. Receipts carry the commitment only. An auditor gets one field with a proof, nothing else leaks.</p></div>
+<div class="card"><h3>Exact delivery</h3><p>NEAR Intents exact-output quotes. Underpaying quotes are refused before deposit. The seller receives the exact amount in the seller's asset and network.</p></div>
+<div class="card"><h3>Unknown blocks</h3><p>Pending or unverifiable settlement marks the proposal unknown and blocks the whole grant until reconciled against the chain. Silence is never success.</p></div>
+<div class="card"><h3>Audit receipts</h3><p>Hash-chained, tamper-evident logs and signed receipts a third party can verify offline. Idempotency survives retries; duplicates are refused.</p></div>
+<div class="card"><h3>Self-hosted</h3><p>Standard library only, no vendor lock, never holds funds, never signs. The operator wallet signs; solvers deliver; this code governs and proves.</p></div>
+</div>
+
+<h2>Verified live, December 22, 2026</h2>
+<p>Dry quotes against the real NEAR Intents 1Click API. No funds moved.</p>
+<table>
+<tr><th>Route</th><th>Pay</th><th>Receive exactly</th><th>Estimate</th></tr>
+<tr><td>BNB Chain → Base</td><td>0.50817 USDT</td><td>0.5 USDC</td><td>39s</td></tr>
+<tr><td>Arbitrum → Base</td><td>0.50763 USDC</td><td>0.5 USDC</td><td>29s</td></tr>
+</table>
+
+<h2>The demo</h2>
+<pre>$ python3 demo.py
+grant approved $0.50, toll recorded: 0.0075
+settled: 200 {'data': 'paid resource'}
+<span class="no">over-cap refused before deposit: amount exceeds per-action cap</span>
+audit chains verify: <span class="ok">True</span></pre>
+<p>70 checks across four suites, run twice, zero errors.</p>
+
+<h2>What is hidden, what is revealed</h2>
+<p>Hidden: budget, cap, purpose, remaining authority, routing, counterparties, and the relationship between payments. Revealed: the deposit and delivery transfers on their chains, and the seller's public price. This layer does not shield on-chain amounts and does not claim to. Full trust assumptions are documented in the repository.</p>
+
+<footer>Built by Johnathon Lewis Vasquez-Berg, SOVERYN ARCH, Tomball, Texas. Open core under Apache 2.0. Commercial licenses and support in the repository pricing page.</footer>
+</div></body></html>
