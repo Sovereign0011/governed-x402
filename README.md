@@ -67,6 +67,12 @@ pay 0.50763 USDC on Arbitrum, receive exactly 0.5 USDC on Base,
 
 ## License and commercial use
 
-Open core under Apache 2.0. Commercial licenses, hosted facilitator, and
-support: see PRICING.md. Built by Johnathon Lewis Vasquez-Berg,
-SOVERYN ARCH, Tomball, Texas.
+Open core under Apache 2.0: this repository is the proof and the
+doorway. Attribution notices (LICENSE, NOTICE) must be kept in any
+redistribution, and the names Governed x402, SOVERYN ARCH, and MAI CRIB
+are not licensed as trademarks or endorsement. The earning layer —
+hosted facilitator operation, production signing and persistence,
+conformance certification, settlement operations, support, and future
+versions beyond the published open core — is commercial, behind a
+written agreement. See COMMERCIAL.md and PRICING.md. Built by
+Johnathon Lewis Vasquez-Berg, SOVERYN ARCH, Tomball, Texas.
